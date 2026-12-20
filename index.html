@@ -1,100 +1,1666 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Progate</title>
-  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="stylesheet" type="text/css" href="responsive.css">
-  <link rel="shortcut icon" href="favicon.ico" >
-  <!--     ┬ ┬┌─┐  ┌─┐┬─┐┌─┐        -->
-  <!--     │││├┤   ├─┤├┬┘├┤         -->
-  <!--     └┴┘└─┘  ┴ ┴┴└─└─┘        -->
-  <!--     ╔═╗╦═╗╔═╗╔═╗╔═╗╔╦╗╔═╗    -->
-  <!--     ╠═╝╠╦╝║ ║║ ╦╠═╣ ║ ║╣     -->
-  <!--     ╩  ╩╚═╚═╝╚═╝╩ ╩ ╩ ╚═╝    -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ForestGuard ID | Hotspot & Land Clearing Watch</title>
+
+<style>
+/* ==============================
+   GLOBAL DESIGN
+================================ */
+
+:root {
+    --navy: #102d36;
+    --green: #236b45;
+    --light-green: #e5f1e8;
+    --background: #f6f7f2;
+    --white: #ffffff;
+    --gray: #75827e;
+    --border: #e1e8e1;
+    --red: #d65d4b;
+    --orange: #e6a23c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--navy);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+button, select {
+    font-family: inherit;
+}
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--navy);
+}
+
+.demo-badge {
+    background: var(--light-green);
+    color: var(--green);
+
+    padding: 8px 15px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ==============================
+   HERO
+================================ */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+
+    margin-top: 35px;
+    margin-bottom: 40px;
+}
+
+.hero-text {
+    padding: 20px 0;
+}
+
+.small-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.1;
+    margin: 20px 0;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    background: var(--navy);
+    color: white;
+
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: var(--green);
+}
+
+.hero-card {
+    background: var(--navy);
+    color: white;
+
+    border-radius: 20px;
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 270px;
+}
+
+.hero-card h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.hero-card p {
+    color: #bed0cb;
+    font-size: 14px;
+}
+
+/* ==============================
+   SECTION HEADER
+================================ */
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   KPI CARDS
+================================ */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.kpi-label {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.kpi-value {
+    font-size: 38px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.kpi-description {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 5px;
+}
+
+.green-text {
+    color: var(--green);
+}
+
+.red-text {
+    color: var(--red);
+}
+
+/* ==============================
+   FILTER AREA
+================================ */
+
+.filter-section {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+
+    margin-bottom: 25px;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.filter-header h3 {
+    font-size: 17px;
+}
+
+.reset-btn {
+    background: none;
+    color: var(--green);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.filter-item label {
+    display: block;
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8faf7;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.tag-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag-btn {
+    background: #f0f4ef;
+    color: var(--navy);
+
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.tag-btn.active {
+    background: var(--green);
+    color: white;
+}
+
+/* ==============================
+   INCIDENT TABLE
+================================ */
+
+.table-container {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.table-header {
+    padding: 25px;
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-header h3 {
+    font-size: 18px;
+}
+
+.record-count {
+    background: var(--light-green);
+    color: var(--green);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    text-align: left;
+    padding: 17px 20px;
+    background: #f9fbf8;
+
+    font-size: 12px;
+    color: var(--gray);
+}
+
+td {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.location-name {
+    font-weight: bold;
+    display: block;
+}
+
+.location-id {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.verified {
+    background: #e0f3e5;
+    color: #2a7a49;
+}
+
+.unverified {
+    background: #eef0ef;
+    color: #6b7772;
+}
+
+.overlap {
+    background: #fff0dc;
+    color: #b47520;
+}
+
+.risk-high {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.risk-moderate {
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.risk-low {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.checklist-btn {
+    background: var(--light-green);
+    color: var(--green);
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.checklist-btn:hover {
+    background: #d1e7d7;
+}
+
+/* ==============================
+   INFORMATION CARDS
+================================ */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-card {
+    background: #e7f0e8;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.info-card h3 {
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #5d7567;
+    font-size: 14px;
+}
+
+.warning-card {
+    background: #fff5e6;
+}
+
+.warning-card p {
+    color: #83745b;
+}
+
+/* ==============================
+   MODAL CHECKLIST
+================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(10, 30, 35, 0.65);
+    z-index: 1000;
+
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 18px;
+
+    padding: 30px;
+    width: 100%;
+    max-width: 520px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-location {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.checklist-item {
+    display: flex;
+    gap: 12px;
+
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+
+    font-size: 14px;
+}
+
+.checklist-item input {
+    accent-color: var(--green);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.modal-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+#checklistProgress {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .nav-content {
+        padding: 18px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .kpi-grid {
+        gap: 12px;
+    }
+
+    .kpi-card {
+        padding: 18px;
+    }
+
+    .kpi-value {
+        font-size: 28px;
+    }
+
+    .kpi-label {
+        font-size: 11px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    select {
+        width: 100%;
+    }
+
+    .tag-buttons {
+        width: 100%;
+    }
+
+    .table-header {
+        padding: 18px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <header>
-      <div class="container">
-        <div class="header-left">
-          <img class="logo" src="https://prog-8.com/images/html/advanced/main_logo.png">
+
+<!-- ==============================
+     NAVBAR
+================================ -->
+
+<nav class="navbar">
+    <div class="nav-content">
+
+        <div class="logo">
+            🌲 ForestGuard <span>ID</span>
         </div>
-        <span class="fa fa-bars menu-icon"></span>
-        <div class="header-right">
-          <a href="#">Lessons</a>
-          <a href="#">Sign in</a>
-          <a href="#" class="login">Log in</a>
+
+        <div class="demo-badge">
+            ● DEMO MODE
         </div>
-      </div>
-    </header>
-    <div class="top-wrapper">
-      <div class="container">
-        <h1>LEARN TO CODE.</h1>
-        <h1>LEARN TO BE CREATIVE.</h1>
-        <p>Progate is a web service where you can learn programming online.</p>
-        <p>We offer you a fully equipped coding environment to get you started.</p>
-        <div class="btn-wrapper">
-          <a href="#" class="btn signup">Sign up with Email</a>
-          <p>or</p>
-          <a href="#" class="btn facebook"><span class="fa fa-facebook"></span>Sign up with Facebook</a>
-          <a href="#" class="btn twitter"><span class="fa fa-twitter"></span>Sign up with Twitter</a>
-        </div>
-      </div>
+
     </div>
-    <div class="lesson-wrapper">
-      <div class="container">
-        <div class="heading">
-          <h2>Learn Where to Get Started!</h2>
+</nav>
+
+
+<div class="container">
+
+<!-- ==============================
+     HERO SECTION
+================================ -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="small-title">
+            FOREST MONITORING · INDONESIA
         </div>
-        <div class="lessons">
-          <div class="lesson">
-            <div class="lesson-icon">
-              <img src="https://prog-8.com/images/html/advanced/html.png">
-              <p>HTML & CSS</p>
-            </div>
-            <p class="text-contents">Languages used to build and design the appearances of your websites. HTML adds the structure, and CSS styles it.</p>
-          </div>
-          <div class="lesson">
-            <div class="lesson-icon">
-              <img src="https://prog-8.com/images/html/advanced/jQuery.png">
-              <p>jQuery</p>
-            </div>
-            <p class="text-contents">A fast, feature-rich and easy-to-use JavaScript library that handles animations and Ajax requests.</p>
-          </div>
-          <div class="lesson">
-            <div class="lesson-icon">
-              <img src="https://prog-8.com/images/html/advanced/ruby.png">
-              <p>Ruby</p>
-            </div>
-            <p class="text-contents">A dynamic, general-purpose language that is simple and productive. It is commonly used around the world to build web applications.</p>
-          </div>
-          <div class="lesson">
-            <div class="lesson-icon">
-              <img src="https://prog-8.com/images/html/advanced/php.png">
-              <p>PHP</p>
-            </div>
-            <p class="text-contents">An open source scripting language that can be embedded into HTML, and well suited for web development.</p>
-          </div>
-          <div class="clear"></div>
-        </div>
-      </div>
+
+        <h1>
+            Protect the forest.<br>
+            <span>See the signals.</span>
+        </h1>
+
+        <p>
+            ForestGuard ID adalah prototipe edukasi untuk
+            memantau indikasi titik panas, pembukaan lahan,
+            dan potensi risiko kebakaran hutan di Indonesia.
+
+            Kebakaran hutan tidak hanya berkaitan dengan
+            fenomena El Niño, tetapi juga dapat dipengaruhi
+            oleh aktivitas manusia dan praktik pengelolaan lahan.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="document.getElementById('incidents').scrollIntoView({behavior:'smooth'})"
+        >
+            Explore Incidents →
+        </button>
+
     </div>
-    <div class="message-wrapper">
-      <div class="container">
-        <div class="heading">
-          <h2>Ready to become an awesome programmer?</h2>
-          <h3>Let's learn to code, learn to be creative!</h3>
+
+    <div class="hero-card">
+
+        <div class="small-title" style="color:#92d4aa;">
+            FOREST WATCH BRIEF
         </div>
-        <span class="btn message">Start Learning</span>
-      </div>
+
+        <h2>
+            From hotspots to responsible action.
+        </h2>
+
+        <p>
+            Menghubungkan indikasi titik panas dengan
+            informasi penggunaan lahan, risiko asap,
+            dan langkah respons lapangan.
+
+            Indikasi bukan merupakan bukti pelanggaran.
+        </p>
+
     </div>
-    <footer>
-      <div class="container">
-        <img src="https://prog-8.com/images/html/advanced/footer_logo.png">
-        <p>Learn to code, learn to be creative.</p>
-      </div>
-    </footer>
-  </body>
+
+</section>
+
+
+<!-- ==============================
+     KPI DASHBOARD
+================================ -->
+
+<section>
+
+    <h2 class="section-title">
+        Monitoring Overview
+    </h2>
+
+    <p class="section-subtitle">
+        Simulated environmental intelligence dashboard
+    </p>
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card">
+
+            <div class="kpi-label">
+                🔥 Active Alerts
+            </div>
+
+            <div class="kpi-value red-text" id="activeAlerts">
+                0
+            </div>
+
+            <div class="kpi-description">
+                Simulated hotspot incidents
+            </div>
+
+        </div>
+
+
+        <div class="kpi-card">
+
+            <div class="kpi-label">
+                🌿 Suspected Land-Clearing Ratio
+            </div>
+
+            <div class="kpi-value" id="clearingRatio">
+                0%
+            </div>
+
+            <div class="kpi-description">
+                Percentage of flagged incidents
+            </div>
+
+        </div>
+
+
+        <div class="kpi-card">
+
+            <div class="kpi-label">
+                🦧 Protected Wildlife Zones
+            </div>
+
+            <div class="kpi-value green-text" id="wildlifeZones">
+                0
+            </div>
+
+            <div class="kpi-description">
+                Simulated habitat zones
+            </div>
+
+        </div>
+
+
+        <div class="kpi-card">
+
+            <div class="kpi-label">
+                💨 Air Quality Index
+            </div>
+
+            <div class="kpi-value" id="airQuality">
+                0
+            </div>
+
+            <div class="kpi-description">
+                Illustrative average AQI
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     INCIDENT FILTER
+================================ -->
+
+<section id="incidents">
+
+    <h2 class="section-title">
+        Incident Watchlist
+    </h2>
+
+    <p class="section-subtitle">
+        Explore simulated forest fire and land-clearing signals.
+    </p>
+
+
+    <div class="filter-section">
+
+        <div class="filter-header">
+
+            <h3>
+                Filter Observations
+            </h3>
+
+            <button class="reset-btn" onclick="resetFilters()">
+                ↻ Reset Filters
+            </button>
+
+        </div>
+
+
+        <div class="filter-controls">
+
+            <div class="filter-item">
+
+                <label for="regionFilter">
+                    REGION
+                </label>
+
+                <select id="regionFilter" onchange="filterIncidents()">
+
+                    <option value="All">
+                        All Regions
+                    </option>
+
+                    <option value="Sumatra">
+                        Sumatra
+                    </option>
+
+                    <option value="Kalimantan">
+                        Kalimantan
+                    </option>
+
+                    <option value="Sulawesi">
+                        Sulawesi
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-item">
+
+                <label>
+                    SUSPECTED CAUSE TAG
+                </label>
+
+                <div class="tag-buttons">
+
+                    <button
+                        class="tag-btn active"
+                        data-cause="All"
+                        onclick="setCause('All',this)"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="tag-btn"
+                        data-cause="Concession Overlap"
+                        onclick="setCause('Concession Overlap',this)"
+                    >
+                        Concession Overlap
+                    </button>
+
+                    <button
+                        class="tag-btn"
+                        data-cause="Peatland Clearing"
+                        onclick="setCause('Peatland Clearing',this)"
+                    >
+                        Peatland Clearing
+                    </button>
+
+                    <button
+                        class="tag-btn"
+                        data-cause="Natural Anomaly"
+                        onclick="setCause('Natural Anomaly',this)"
+                    >
+                        Natural Anomaly
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+<!-- ==============================
+     INCIDENT TABLE
+================================ -->
+
+    <div class="table-container">
+
+        <div class="table-header">
+
+            <h3>
+                Detected Signals
+            </h3>
+
+            <div class="record-count" id="recordCount">
+                0 Records
+            </div>
+
+        </div>
+
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>LOCATION</th>
+                        <th>COORDINATES</th>
+                        <th>CONCESSION STATUS</th>
+                        <th>SMOKE RISK</th>
+                        <th>FIELD ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="incidentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     EDUCATIONAL INFORMATION
+================================ -->
+
+<section class="info-grid">
+
+    <div class="info-card">
+
+        <h3>
+            🌿 Why It Matters
+        </h3>
+
+        <p>
+            Kebakaran hutan dan lahan dapat menimbulkan
+            dampak serius terhadap masyarakat lokal,
+            kesehatan akibat paparan asap, kualitas udara,
+            serta keberlangsungan flora dan fauna.
+
+            Kerusakan habitat juga dapat mengancam
+            keanekaragaman hayati Indonesia.
+
+            Oleh karena itu, pemantauan titik panas
+            perlu disertai analisis penggunaan lahan,
+            kondisi lingkungan, dan verifikasi lapangan.
+        </p>
+
+    </div>
+
+
+    <div class="info-card warning-card">
+
+        <h3>
+            ⚠️ Educational Prototype
+        </h3>
+
+        <p>
+            ForestGuard ID adalah prototipe edukasi.
+
+            Seluruh data incident, koordinat,
+            status konsesi, risiko asap, dan
+            indikator lingkungan pada halaman ini
+            merupakan data simulasi.
+
+            Dashboard ini tidak terhubung dengan
+            satelit atau sistem pemantauan resmi.
+
+            Jangan menggunakan data simulasi ini
+            sebagai bukti pelanggaran hukum
+            ataupun dasar keputusan darurat.
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ==============================
+     CHECKLIST MODAL
+================================ -->
+
+<div class="modal" id="checklistModal">
+
+    <div
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+    >
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Checklist Respon Cepat
+            </h2>
+
+            <button
+                class="close-modal"
+                onclick="closeChecklist()"
+                aria-label="Tutup checklist"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <p class="modal-location" id="modalLocation">
+
+        </p>
+
+
+        <p style="
+            background:#eaf4ec;
+            padding:15px;
+            border-radius:10px;
+            font-size:13px;
+            margin-bottom:15px;
+        ">
+            Checklist ini merupakan simulasi pelatihan
+            tim lapangan. Utamakan keselamatan dan
+            koordinasi dengan pihak berwenang.
+        </p>
+
+
+        <div id="checklistItems">
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span>
+                    Verifikasi informasi awal titik panas.
+                </span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span>
+                    Periksa informasi cuaca dan kualitas udara.
+                </span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span>
+                    Identifikasi risiko terhadap masyarakat
+                    dan habitat satwa.
+                </span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span>
+                    Koordinasikan temuan dengan pihak
+                    berwenang terkait.
+                </span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox">
+                <span>
+                    Dokumentasikan hasil observasi secara aman.
+                </span>
+            </label>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <span id="checklistProgress">
+                0 / 5 completed
+            </span>
+
+            <button
+                class="primary-btn"
+                onclick="closeChecklist()"
+            >
+                Selesai
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==============================
+     FOOTER
+================================ -->
+
+<footer>
+
+    © 2026 ForestGuard ID |
+    Hotspot & Land Clearing Watch
+
+    <br>
+
+    Educational Environmental Monitoring Prototype
+
+</footer>
+
+
+<!-- ==============================
+     JAVASCRIPT
+================================ -->
+
+<script>
+
+/*
+==================================
+SIMULATED INCIDENT DATA
+==================================
+*/
+
+const incidents = [
+
+    {
+        id: "FG-001",
+        location: "Riau Peatland Area",
+        region: "Sumatra",
+        coordinates: "0.7124° N, 101.4481° E",
+        concession: "Unverified",
+        risk: "High",
+        cause: "Peatland Clearing",
+        wildlife: true,
+        aqi: 161
+    },
+
+    {
+        id: "FG-002",
+        location: "South Sumatra Forest",
+        region: "Sumatra",
+        coordinates: "3.1178° S, 104.7762° E",
+        concession: "Overlap",
+        risk: "High",
+        cause: "Concession Overlap",
+        wildlife: true,
+        aqi: 149
+    },
+
+    {
+        id: "FG-003",
+        location: "Jambi Forest Edge",
+        region: "Sumatra",
+        coordinates: "1.6203° S, 103.6122° E",
+        concession: "Verified",
+        risk: "Low",
+        cause: "Natural Anomaly",
+        wildlife: false,
+        aqi: 63
+    },
+
+    {
+        id: "FG-004",
+        location: "Central Kalimantan Peatland",
+        region: "Kalimantan",
+        coordinates: "2.2151° S, 113.9184° E",
+        concession: "Unverified",
+        risk: "High",
+        cause: "Peatland Clearing",
+        wildlife: true,
+        aqi: 172
+    },
+
+    {
+        id: "FG-005",
+        location: "West Kalimantan Forest",
+        region: "Kalimantan",
+        coordinates: "0.1027° N, 110.1829° E",
+        concession: "Overlap",
+        risk: "Moderate",
+        cause: "Concession Overlap",
+        wildlife: true,
+        aqi: 103
+    },
+
+    {
+        id: "FG-006",
+        location: "East Kalimantan Ridge",
+        region: "Kalimantan",
+        coordinates: "0.5126° S, 117.1218° E",
+        concession: "Verified",
+        risk: "Low",
+        cause: "Natural Anomaly",
+        wildlife: false,
+        aqi: 49
+    },
+
+    {
+        id: "FG-007",
+        location: "Central Sulawesi Forest",
+        region: "Sulawesi",
+        coordinates: "1.4098° S, 120.0184° E",
+        concession: "Overlap",
+        risk: "Moderate",
+        cause: "Concession Overlap",
+        wildlife: true,
+        aqi: 94
+    },
+
+    {
+        id: "FG-008",
+        location: "Southeast Sulawesi Area",
+        region: "Sulawesi",
+        coordinates: "4.1063° S, 122.5149° E",
+        concession: "Unverified",
+        risk: "Low",
+        cause: "Natural Anomaly",
+        wildlife: false,
+        aqi: 52
+    },
+
+    {
+        id: "FG-009",
+        location: "North Sulawesi Corridor",
+        region: "Sulawesi",
+        coordinates: "1.2468° N, 124.8313° E",
+        concession: "Unverified",
+        risk: "Moderate",
+        cause: "Peatland Clearing",
+        wildlife: true,
+        aqi: 87
+    }
+
+];
+
+
+/*
+==================================
+FILTER STATE
+==================================
+*/
+
+let selectedCause = "All";
+
+
+/*
+==================================
+RENDER INCIDENT TABLE
+==================================
+*/
+
+function renderIncidents(data) {
+
+    const table = document.getElementById("incidentTable");
+
+    table.innerHTML = "";
+
+
+    if (data.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align:center;">
+                    Tidak ada data untuk filter ini.
+                </td>
+            </tr>
+        `;
+
+    }
+
+
+    data.forEach((incident) => {
+
+        const statusClass = incident.concession.toLowerCase();
+
+        const riskClass = "risk-" + incident.risk.toLowerCase();
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>
+
+                <span class="location-name">
+                    ${incident.location}
+                </span>
+
+                <span class="location-id">
+                    ${incident.id} · ${incident.region}
+                </span>
+
+            </td>
+
+
+            <td>
+                ${incident.coordinates}
+            </td>
+
+
+            <td>
+
+                <span class="status ${statusClass}">
+                    ${incident.concession}
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <span class="${riskClass}">
+                    ● ${incident.risk}
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <button
+                    class="checklist-btn"
+                    onclick="openChecklist('${incident.id}')"
+                >
+                    Checklist →
+                </button>
+
+            </td>
+
+        `;
+
+        table.appendChild(row);
+
+    });
+
+
+    document.getElementById("recordCount").textContent =
+        data.length + " Records";
+
+
+    updateKPIs(data);
+
+}
+
+
+/*
+==================================
+UPDATE KPI
+==================================
+*/
+
+function updateKPIs(data) {
+
+    const total = data.length;
+
+
+    const suspected = data.filter(item =>
+        item.cause === "Concession Overlap" ||
+        item.cause === "Peatland Clearing"
+    ).length;
+
+
+    const ratio = total > 0
+        ? Math.round((suspected / total) * 100)
+        : 0;
+
+
+    const wildlife = data.filter(item =>
+        item.wildlife
+    ).length;
+
+
+    const averageAQI = total > 0
+        ? Math.round(
+            data.reduce((sum, item) => sum + item.aqi, 0) / total
+        )
+        : 0;
+
+
+    document.getElementById("activeAlerts").textContent =
+        total;
+
+
+    document.getElementById("clearingRatio").textContent =
+        ratio + "%";
+
+
+    document.getElementById("wildlifeZones").textContent =
+        wildlife;
+
+
+    document.getElementById("airQuality").textContent =
+        averageAQI;
+
+}
+
+
+/*
+==================================
+FILTER INCIDENTS
+==================================
+*/
+
+function filterIncidents() {
+
+    const region =
+        document.getElementById("regionFilter").value;
+
+
+    const filtered = incidents.filter((incident) => {
+
+        const regionMatch =
+            region === "All" ||
+            incident.region === region;
+
+
+        const causeMatch =
+            selectedCause === "All" ||
+            incident.cause === selectedCause;
+
+
+        return regionMatch && causeMatch;
+
+    });
+
+
+    renderIncidents(filtered);
+
+}
+
+
+/*
+==================================
+CAUSE BUTTON
+==================================
+*/
+
+function setCause(cause, button) {
+
+    selectedCause = cause;
+
+
+    document.querySelectorAll(".tag-btn").forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    button.classList.add("active");
+
+
+    filterIncidents();
+
+}
+
+
+/*
+==================================
+RESET FILTERS
+==================================
+*/
+
+function resetFilters() {
+
+    document.getElementById("regionFilter").value =
+        "All";
+
+
+    selectedCause = "All";
+
+
+    document.querySelectorAll(".tag-btn").forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    document.querySelector('[data-cause="All"]')
+        .classList.add("active");
+
+
+    filterIncidents();
+
+}
+
+
+/*
+==================================
+OPEN CHECKLIST MODAL
+==================================
+*/
+
+function openChecklist(id) {
+
+    const incident = incidents.find(item =>
+        item.id === id
+    );
+
+
+    if (!incident) return;
+
+
+    document.getElementById("modalLocation").textContent =
+        incident.id + " | " +
+        incident.location + " | " +
+        incident.coordinates;
+
+
+    document.getElementById("checklistModal").style.display =
+        "flex";
+
+
+    document.querySelectorAll(
+        "#checklistItems input"
+    ).forEach(checkbox => {
+
+        checkbox.checked = false;
+
+    });
+
+
+    updateChecklistProgress();
+
+}
+
+
+/*
+==================================
+CLOSE CHECKLIST
+==================================
+*/
+
+function closeChecklist() {
+
+    document.getElementById("checklistModal").style.display =
+        "none";
+
+}
+
+
+/*
+==================================
+CHECKLIST PROGRESS
+==================================
+*/
+
+function updateChecklistProgress() {
+
+    const checkboxes = document.querySelectorAll(
+        "#checklistItems input"
+    );
+
+
+    const completed = document.querySelectorAll(
+        "#checklistItems input:checked"
+    ).length;
+
+
+    document.getElementById("checklistProgress").textContent =
+        completed + " / " + checkboxes.length + " completed";
+
+}
+
+
+/*
+==================================
+CHECKLIST EVENT
+==================================
+*/
+
+document.querySelectorAll(
+    "#checklistItems input"
+).forEach(checkbox => {
+
+    checkbox.addEventListener(
+        "change",
+        updateChecklistProgress
+    );
+
+});
+
+
+/*
+==================================
+CLOSE MODAL ON OUTSIDE CLICK
+==================================
+*/
+
+document.getElementById("checklistModal")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+
+            closeChecklist();
+
+        }
+
+    });
+
+
+/*
+==================================
+CLOSE MODAL WITH ESCAPE KEY
+==================================
+*/
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeChecklist();
+
+    }
+
+});
+
+
+/*
+==================================
+INITIALIZE DASHBOARD
+==================================
+*/
+
+renderIncidents(incidents);
+
+</script>
+
+</body>
 </html>
